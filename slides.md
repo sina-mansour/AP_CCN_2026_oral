@@ -287,25 +287,86 @@ layout: default
 transition: slow-fade
 ---
 
-# SNM training
+# Model Training
 
-🧪 Structural MRI sample
+🧪 Healthy lifespan sample
 
 <ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
   <BulletItem v-click="1" :hide-arrow-at="2">
-    SNM was trained on a large, lifespan structural MRI sample
+    Dataset: <b>78,405</b> QC'd healthy scans &middot; <b>30</b> datasets &middot; <b>189</b> site/scanner combinations &middot; ages <b>5 to 95</b>, split <b>80/20</b> into training and test sets.
   </BulletItem>
   <BulletItem v-click="2">
-    <b>78,405</b> QC'd scans &middot; <b>30</b> datasets &middot; <b>189</b> sites &middot; ages <b>5 to 95</b>
+    Direct and spectral models were trained on the <b>same</b> sample: direct models on precomputed phenotypes per query, SNM, once, without knowledge of queries, on vertex-wise thickness encoded by eigenmodes.
   </BulletItem>
 </ul>
 
-<SlideImage v-click="1" src="./assets/sample.webp" :cx="50" :cy="62" :w="88" :h="47" />
+<SlideImage v-click="[1,2]" src="./assets/sample.webp" :cx="50" :cy="62" :w="88" :h="47" />
 
 <myFooter />
 
 <!--
-SNM was trained on a large, quality-controlled lifespan structural MRI sample: 78,405 scans drawn from 30 datasets and 189 sites, spanning ages 5 to 95. This scale is what makes vertex-resolution normative inference across the whole lifespan possible, and it is a real credibility multiplier. Call out the 78,405 figure explicitly.
+Both model families were trained on the same large, quality-controlled lifespan sample: 78,405 scans drawn from 30 datasets and 189 sites, spanning ages 5 to 95, split eighty twenty into training and test sets. Call out the 78,405 figure explicitly. The important detail for what comes next is that the comparison is like for like. The direct models were each trained on a predefined phenotype, one model per query, exactly as convention dictates. SNM was trained once on vertex-wise thickness maps encoded in the eigenmode basis. Same data, same split, so any difference in performance is down to the representation rather than the sample.
+-->
+
+
+---
+layout: default
+transition: slow-fade
+---
+
+# Model Validation
+
+🎖️ Performance
+
+<!-- Kept to a third of the width so it clears the figure, which starts at x 34%. -->
+<div class="w-[25%]">
+  <ul class="text-4" v-click="[1,6]" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+    <BulletItem v-click="1" :hide-arrow-at="2">
+      Held-out accuracy benchmarked against direct models.
+    </BulletItem>
+    <BulletItem v-click="2" :hide-arrow-at="3">
+      Three <b>query families</b> were used for validation.
+    </BulletItem>
+  </ul>
+</div>
+
+<!-- One figure, walked by cropping. Crop fractions are measured from the source
+     image (6105x3732); containerStates keeps each container's aspect matched to
+     its crop, otherwise object-fit: cover would trim it further.
+       header       y 0.015-0.054     growth-chart column  x 0.009-0.296
+       row 1        y 0.060-0.332     metric columns       x 0.307-0.993
+       row 2        y 0.370-0.641     legend box           x 0.312-0.988,
+       row 3        y 0.679-0.951                          y 0.955-0.992
+     All three row crops are 0.290 tall, so they share one container. -->
+<SlideImage v-click="1" src="./assets/performance.webp"
+  :cx="61" :cy="53" :w="68" :h="74"
+  :containerStates="{
+    2: { cx: 61, cy: 53, w: 20, h: 74 },
+    3: { cx: 61, cy: 53, w: 50, h: 53.8 },
+    6: { cx: 61, cy: 53, w: 68, h: 74 },
+  }"
+  :cropStates="{
+    2: { x0: 0, x1: 0.4, y0: 0., y1: 1 },
+    3: { x0: 0, x1: 0.4, y0: 0.050, y1: 0.340 },
+    4: { x0: 0, x1: 1, y0: 0.360, y1: 0.650 },
+    5: { x0: 0, x1: 1, y0: 0.670, y1: 0.960 },
+    6: { x0: 0, x1: 1, y0: 0, y1: 1 },
+  }" />
+
+<SlideText :appear-at="7" :disappear-at="8" :cx="16" :cy="60" :w="18" :h="30">
+  <p class="text-4">Validated across a range of different <b>number of eigenmodes</b>.</p>
+</SlideText>
+
+<!-- Legend strip, mapped into slide space from the figure box (x 34.35 to 89.65,
+     y 27 to 87) using the measured legend fractions above. -->
+<SlideHighlight v-click="[7, 9]"
+  :click-7="{ x0: 0.482, y0: 0.864, x1: 0.943, y1: 0.895 }" 
+  :click-8="{ x0: 0.475, y0: 0.155, x1: 0.95, y1: 0.91 }" />
+
+<myFooter />
+
+<!--
+Does the compression cost anything? This figure is the answer. The left column shows an exemplary growth chart for each of three query families, and the three columns of violins are mean absolute error, explained variance, and mean standardised log loss on held-out data, with green as the direct model and the reds and purples as SNM at increasing numbers of modes. Walk the three rows in turn: brain-wide queries, regional queries, then high-resolution queries. In every case the direct model is the benchmark to beat, since it was fitted for that specific query. The story is in the mode count. With only ten or a hundred modes the reconstruction is too coarse and SNM underperforms, especially for fine-grained queries. From roughly a thousand modes onward, SNM sits on top of the direct model across all three families. So one spectral model, queried afterwards at whatever resolution we like, matches a bespoke model fitted for each query individually. That is the result that licenses everything in the rest of the talk.
 -->
 
 
@@ -360,7 +421,7 @@ transition: slow-fade
 
 <SlideImage v-click="[3,4]" src="./assets/strata_characteristics_TGG1.webp" :cx="40" :cy="62" :w="44" :h="52" />
 
-<SlideText :appear-at="4" :cx="38" :cy="34" :w="60" :h="24">
+<SlideText :appear-at="[4,5]" :cx="38" :cy="34" :w="60" :h="24">
   <p class="text-5 text-left">Query <b>normative trajectories</b> within each stratum</p>
 </SlideText>
 
