@@ -19,10 +19,19 @@ const props = defineProps<{
   initial?: MotionState
   enter?: MotionState
   leave?: MotionState
+  // NOTE: clickStates drives v-motion (transforms), which writes to the same
+  // element that containerStates styles via Vue. Do not use both on one image —
+  // the two fight and the container stops moving. Put opacity in
+  // containerStates instead; it is applied as plain CSS on the <img>.
   clickStates?: Record<number, MotionState>
   cropStates?: Record<number, CropDef>
-  containerStates?: Record<number, { cx?: number; cy?: number; w?: number; h?: number }>
+  containerStates?: Record<number, { cx?: number; cy?: number; w?: number; h?: number; opacity?: number }>
+  duration?: number   // container move/resize/fade duration, ms
 }>()
+
+// Gentle ease-in-out: mostly linear through the middle, softened at both ends.
+const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)'
+const dur = computed(() => props.duration ?? 500)
 
 const { clicks } = useNav()
 
@@ -176,7 +185,7 @@ function activeCrop(): Required<CropDef> {
 
 // ── Container positioning ─────────────────────────────────────────────────────
 const containerDims = computed(() => {
-  const base = { cx: props.cx ?? 50, cy: props.cy ?? 50, w: props.w ?? 30, h: props.h ?? 25 }
+  const base = { cx: props.cx ?? 50, cy: props.cy ?? 50, w: props.w ?? 30, h: props.h ?? 25, opacity: 1 }
   if (!props.containerStates) return base
   const n = clicks.value
   const sorted = Object.entries(props.containerStates)
@@ -196,7 +205,10 @@ const containerStyle = computed(() => {
     top:    `${cy - h / 2}%`,
     width:  `${w}%`,
     height: `${h}%`,
-    transition: 'left 0.5s ease, top 0.5s ease, width 0.5s ease, height 0.5s ease',
+    // All four interpolate on one timing function, so the centre travels in a
+    // straight line while the box resizes.
+    transition: (['left', 'top', 'width', 'height'])
+      .map(p => `${p} ${dur.value}ms ${EASE}`).join(', '),
   }
 })
 
@@ -239,11 +251,15 @@ const imgStyle = computed(() => {
     height: `${Math.round(imgH)}px`,
     objectFit: 'cover' as const,
     objectPosition: `${ox.toFixed(1)}px ${oy.toFixed(1)}px`,
+    // width/height are driven frame-by-frame by the ResizeObserver as the
+    // container transitions. Transitioning them too made the image chase its
+    // own container with a half-second lag, which read as sloshing. Let them
+    // track instantly; the container's transition carries the motion.
     transition: sized.value
-      ? 'width 0.5s ease, height 0.5s ease, object-position 0.5s ease'
+      ? `object-position ${dur.value}ms ${EASE}, opacity ${dur.value}ms ${EASE}`
       : 'none',
     display: 'block',
-    opacity: '1',
+    opacity: String(containerDims.value.opacity ?? 1),
   }
 })
 </script>

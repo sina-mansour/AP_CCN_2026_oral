@@ -775,13 +775,11 @@ transition: slow-fade
 
 <SlideImage v-click="[1,3]" src="./assets/variability.webp"
   :cx="58" :cy="60" :w="45.9" :h="48"
-  :containerStates="{ 2: { cx: 13, cy: 55, w: 20, h: 20.9 } }"
-  :clickStates="{ 2: { opacity: 0.4, transition: { type: 'tween', duration: 500 } } }" />
+  :containerStates="{ 2: { cx: 13, cy: 55, w: 20, h: 20.9, opacity: 0.4 } }" />
 
 <SlideImage v-click="[2,5]" src="./assets/empirical.webp"
   :cx="58" :cy="60" :w="26.0" :h="52"
-  :containerStates="{ 3: { cx: 13, cy: 55, w: 12, h: 24.0 } }"
-  :clickStates="{ 3: { opacity: 0.4, transition: { type: 'tween', duration: 500 } } }" />
+  :containerStates="{ 3: { cx: 13, cy: 55, w: 12, h: 24.0, opacity: 0.4 } }" />
 
 <SlideImage v-click="[3,5]" src="./assets/heterogeneity.webp" :cx="58" :cy="60" :w="38.3" :h="54" />
 
