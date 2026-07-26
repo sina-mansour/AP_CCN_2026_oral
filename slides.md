@@ -258,11 +258,22 @@ transition: slow-fade
 
 <!-- Walks the framework figure: eigenmode inputs, then the modes, then the fit.
      Coordinates are [x0, y0, x1, y1] as fractions of the SLIDE, not the figure. -->
-<SlideHighlight :appear-at="6" :disappear-at="9" :rects="[
-  [0.21, 0.37, 0.34, 0.54],
-  [0.59, 0.37, 0.80, 0.54],
-  [0.20, 0.58, 0.58, 0.88],
-]" />
+<SlideHighlight v-click="[6, 14]"
+  :click-6="{ x0: 0.20, y0: 0.355, x1: 0.34, y1: 0.55 }"
+  :click-7="{ x0: 0.34, y0: 0.355, x1: 0.465, y1: 0.55 }"
+  :click-8="{ x0: 0.465, y0: 0.355, x1: 0.58, y1: 0.55 }"
+  :click-9="{ x0: 0.58, y0: 0.355, x1: 0.8, y1: 0.55 }"
+  :click-10="{ x0: 0.23, y0: 0.6, x1: 0.322, y1: 0.793 }"
+  :click-11="{ x0: 0.23, y0: 0.6, x1: 0.567, y1: 0.793 }"
+  :click-12="{ x0: 0.2, y0: 0.585, x1: 0.578, y1: 0.895 }"
+  :click-13="{ x0: 0.59, y0: 0.585, x1: 0.803, y1: 0.895 }"
+/>
+
+<!-- The payoff, once the walkthrough is done. Enters from the right to match its side. -->
+<SlideText :appear-at="14" :cx="90" :cy="70" :w="17" :initial="{ x: 50, opacity: 0 }">
+  <div class="text-5 text-orange-500 font-bold leading-tight">One model,<br><span class="italic">any</span> query</div>
+  <div class="text-3 text-slate-500 leading-snug mt-2">vertex &middot; parcel<br>network &middot; whole cortex</div>
+</SlideText>
 
 <myFooter />
 
