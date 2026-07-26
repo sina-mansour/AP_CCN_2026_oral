@@ -651,6 +651,152 @@ layout: default
 transition: slow-fade
 ---
 
+# Personalised normative assessment
+
+🔎 High-resolution individual mapping
+
+<ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="1" :hide-arrow-at="2">
+    A single scan plus covariates yields vertex-resolution <b>z-score</b> and <b>centile</b> maps for that individual.
+  </BulletItem>
+</ul>
+
+<SlideImage v-click="2" src="./assets/personalized.webp" :cx="50" :cy="62" :w="92" :h="32.9" />
+
+<myFooter />
+
+<!--
+Everything so far has been about the normative population. The same model turned on a single person is where it becomes clinically useful. Take one individual's thickness map, smooth it into the mode basis, supply their sex, age and scanner batch, and the model returns a vertex-resolution z-score map and a centile map for that person. No new fitting, no predefined region of interest. This is the personalised output that the rest of this section builds on.
+-->
+
+
+---
+layout: default
+transition: slow-fade
+---
+
+# Clinical application in Alzheimer's disease
+
+💿 Transfer learning
+
+<ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="1" :hide-arrow-at="2">
+    Apply the <b>pre-trained</b> SNM to a new clinical dataset it has never seen.
+  </BulletItem>
+  <BulletItem v-click="2" :hide-arrow-at="3">
+    Transfer learning: <b>freeze</b> the age and sex parameters, <b>fine-tune</b> only the site effects for harmonisation.
+  </BulletItem>
+  <BulletItem v-click="3">
+    MACC Harmonisation Dataset: healthy controls (HC), mild cognitive impairment (MCI), and Alzheimer's disease (AD).
+  </BulletItem>
+</ul>
+
+<SlideImage v-click="[2,3]" src="./assets/transfer.webp" :cx="50" :cy="68" :w="78" :h="29.6" />
+
+<myFooter />
+
+<!--
+To use the model clinically we need it to work on a dataset it was never trained on. That is a harmonisation problem, not a re-fitting problem, so we solve it with transfer learning. The age and sex parameters carry the normative biology and stay frozen. Only the batch terms, the site and scanner effects, are fine-tuned on the new cohort. The clinical data here is the MACC Harmonisation Dataset from Singapore, spanning healthy controls, mild cognitive impairment, and Alzheimer's disease. So the normative reference comes from 78,405 scans, and only the scanner calibration is learned locally.
+-->
+
+
+---
+layout: default
+transition: slow-fade
+---
+
+# Clinical application in Alzheimer's disease
+
+👥 Population-level findings
+
+<ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="1" :hide-arrow-at="2">
+    Normative deviations recover the <b>cortical correlates of cognitive impairment</b>.
+  </BulletItem>
+</ul>
+
+<SlideImage v-click="2" src="./assets/group-level.webp" :cx="50" :cy="63" :w="92" :h="37.7" />
+
+<myFooter />
+
+<!--
+First the sanity check at group level. Panel A contrasts normative deviations between healthy controls and Alzheimer's disease, and recovers the expected temporal and parietal pattern of atrophy. Panel B shows that the deviations track cognitive ability continuously rather than only separating diagnostic labels. Panel C makes the clinical point most directly: the count of extremely thin vertices in an individual correlates with their MMSE at r = -0.45, and that association is robust across a wide range of thresholds for what counts as extreme. So the personalised maps carry real cognitive signal.
+-->
+
+
+---
+layout: default
+transition: slow-fade
+---
+
+# Clinical application in Alzheimer's disease
+
+👤 Individual-level assessments
+
+<ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="1" :hide-arrow-at="2">
+    Two patients matched on age, sex, diagnosis and MMSE can carry <b>entirely different</b> atrophy patterns.
+  </BulletItem>
+</ul>
+
+<SlideImage v-click="2" src="./assets/individual.webp" :cx="50" :cy="63" :w="90" :h="41.0" />
+
+<myFooter />
+
+<!--
+Group averages hide the thing clinicians actually care about. Here are two patients from the cohort matched on almost everything that a case-control design would control for: both female, both around seventy, both diagnosed with Alzheimer's disease, near-identical MMSE, and near-identical counts of extremely thin vertices. Their z-score maps are barely correlated. One shows predominantly lateral temporal and parietal thinning, the other a different distribution entirely. The personalised atrophy report on the right is what this enables, projected onto the surface and into the volume for that individual. Same label, same severity score, different brain.
+-->
+
+
+---
+layout: default
+transition: slow-fade
+---
+
+# Clinical application in Alzheimer's disease
+
+🗺️ Mapping individual heterogeneity
+
+<ul class="absolute text-5" v-click="[1,2]" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="[1,2]">Hypothetical patterns of inter-individual variability</BulletItem>
+</ul>
+
+<ul class="absolute text-5" v-click="[2,3]" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="[2,3]">Empirical variability in the clinical data</BulletItem>
+</ul>
+
+<ul class="absolute text-5" v-click="[3,5]" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="[3,5]">The individual <b>heterogeneity landscape</b> in AD</BulletItem>
+</ul>
+
+<SlideImage v-click="[1,2]" src="./assets/variability.webp" :cx="50" :cy="61" :w="47.9" :h="50" />
+
+<SlideImage v-click="[2,3]" src="./assets/empirical.webp" :cx="50" :cy="61" :w="25.0" :h="50" />
+
+<SlideImage v-click="[3,5]" src="./assets/heterogeneity.webp" :cx="50" :cy="61" :w="36.9" :h="52" />
+
+<SlideImage v-click="5" src="./assets/landscape.webp" :cx="50" :cy="61" :w="58" :h="50.5" />
+
+<SlideText :appear-at="4" :disappear-at="5" :cx="50" :cy="90" :w="70">
+  <p class="text-4 text-center text-primary">Diagnosis shifts the <b>whole distribution</b>, it does not pick out one pattern.</p>
+</SlideText>
+
+<SlideText :appear-at="5" :cx="50" :cy="88" :w="70">
+  <p class="text-4 text-center text-orange-500 font-bold">Any point in the landscape can be decoded into an average deviation map.</p>
+</SlideText>
+
+<myFooter />
+
+<!--
+So how do we describe that heterogeneity rather than just noting it? Start with the hypothetical: patients could cluster into discrete subtypes, or spread continuously, or overlap entirely with controls. The empirical answer, from the deviation maps themselves, is the middle panel. Embedding every individual's deviation map gives a landscape. Each dot is one person, positioned by the shape of their atrophy rather than its severity. The teal circles show that nearby individuals share an average deviation pattern, and the purple traces show single individuals. The three density panels along the bottom are the key result: healthy controls, mild cognitive impairment and Alzheimer's disease occupy overlapping regions of the same continuous landscape, with the centre of mass shifting rather than separating. Diagnosis moves you through the space, it does not place you in a distinct cluster. And because the space is continuous and decodable, any coordinate can be read back out as an average deviation map, which is what the final panel shows.
+-->
+
+
+---
+layout: default
+transition: slow-fade
+---
+
 # Take-home messages
 
 🎯 Conclusions
