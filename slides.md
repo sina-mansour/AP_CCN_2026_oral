@@ -849,17 +849,17 @@ transition: slow-fade
 ⚡ Openly available resources
 
 <SlideImage v-click="1" src="./assets/SpectraNorm.webp" :cx="20" :cy="33" :w="15" :h="24" />
-<SlideImage v-click="1" src="./assets/spectranormQR.png" :cx="20" :cy="63" :w="25" :h="40" />
+<SlideImage v-click="1" src="./assets/spectranormQR.png" :cx="20" :cy="63" :w="22.5" :h="40" />
 <SlideText :appear-at="1" :cx="20" :cy="95" :w="20" :h="25">
   <p class="text-5 text-center">Python Package</p>
 </SlideText>
 
-<SlideImage v-click="2" src="./assets/repoQR.png" :cx="50" :cy="63" :w="25" :h="40" />
+<SlideImage v-click="2" src="./assets/repoQR.png" :cx="50" :cy="63" :w="22.5" :h="40" />
 <SlideText :appear-at="2" :cx="50" :cy="95" :w="20" :h="25">
   <p class="text-5 text-center">GitHub Repository</p>
 </SlideText>
 
-<SlideImage v-click="3" src="./assets/preprintQR.png" :cx="80" :cy="63" :w="25" :h="40" />
+<SlideImage v-click="3" src="./assets/preprintQR.png" :cx="80" :cy="63" :w="22.5" :h="40" />
 <SlideText :appear-at="3" :cx="80" :cy="95" :w="20" :h="25">
   <p class="text-5 text-center">Preprint</p>
 </SlideText>
