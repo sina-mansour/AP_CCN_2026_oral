@@ -817,29 +817,25 @@ transition: slow-fade
 
 🎯 Conclusions
 
-<div class="w-[76%]">
-  <ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
-    <BulletItem v-click="1" :hide-arrow-at="2">
-      <b>SNM</b> makes lifespan vertex-resolution brain charting tractable
-    </BulletItem>
-    <BulletItem v-click="2" :hide-arrow-at="3">
-      Thickness change resolves into <b>three growth gradients</b> (TGG1 to TGG3)
-    </BulletItem>
-    <BulletItem v-click="3" :hide-arrow-at="4">
-      Each gradient recapitulates <b>established cortical hierarchies</b>: function, genetics, and cytoarchitecture
-    </BulletItem>
-    <BulletItem v-click="4">
-      <span class="text-orange-500 font-bold">Development and aging are coupled by a normative <span class="italic">retrogenesis</span></span>
-    </BulletItem>
-  </ul>
-</div>
-
-<SlideImage v-click="1" src="./assets/tgg_components.webp" :cx="82" :cy="52" :w="19" :h="81" :x0="0" :x1="0.21" :y0="0" :y1="1" />
+<ul class="text-5 mt-6" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
+  <BulletItem v-click="1" :hide-arrow-at="2">
+    Developed a framework for <b>Spectral Normative Modelling</b>
+  </BulletItem>
+  <BulletItem v-click="2" :hide-arrow-at="3">
+    Validated its performance and mapped <b>large-scale charts</b>
+  </BulletItem>
+  <BulletItem v-click="3" :hide-arrow-at="4">
+    These charts uncovered <b>three principal cortical growth hierarchies</b>
+  </BulletItem>
+  <BulletItem v-click="4">
+    Showcased initial applications for <b>clinical utility</b> in Alzheimer's disease
+  </BulletItem>
+</ul>
 
 <myFooter />
 
 <!--
-To wrap up the findings. First, Spectral Normative Modelling makes vertex-resolution normative inference tractable and spatially aware across the entire lifespan. Second, when we decompose those lifespan trajectories, cortical thickness change resolves into just three growth gradients that together explain over ninety percent of the variance. Third, each gradient recapitulates established organisational hierarchies of the cortex, spanning function, gene expression and laminar cytoarchitecture, so these are genuine biological axes rather than statistical artefacts. And finally, development and aging are coupled: the regions most stable in development are those declining most steeply in aging, a normative, lifespan-wide expression of retrogenesis.
+To wrap up. First, we developed Spectral Normative Modelling, a graph-spectral framework that makes vertex-resolution normative inference tractable across the entire lifespan. Second, we validated it: from around a thousand modes it matches bespoke direct models on every query family, and one fitted model then yields charts at any resolution we ask for. Third, applying those charts across the lifespan, cortical thickness change resolves into three principal growth hierarchies, each recapitulating established organisational axes of the cortex, and together revealing a normative expression of retrogenesis. And finally, we showed the first clinical applications: transferred into an Alzheimer's cohort, the model recovers the cortical correlates of cognitive impairment and maps the heterogeneity between patients that group averages hide.
 -->
 
 
