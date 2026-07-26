@@ -49,6 +49,22 @@ const containerRef = ref<HTMLElement | null>(null)
 const imgRef = ref<HTMLImageElement | null>(null)
 const isVisible = ref(false)
 
+// ── Sharpness: drop the transform once the element settles ────────────────────
+// Slidev lays slides out on a fixed 980x552 canvas and scales the whole thing to
+// the screen. An element carrying a transform is promoted to its own compositing
+// layer, which Chromium rasterises at the *canvas* scale and only then scales up,
+// so a detailed figure arrives soft. v-motion leaves a transform behind after
+// every animation, and since all our enter states resolve to identity it is doing
+// nothing at rest. Clearing it lets the layer collapse back into the slide, where
+// rasterisation happens at device scale.
+const atRest = ref(false)
+let restTimer: ReturnType<typeof setTimeout> | null = null
+function settle(afterMs: number) {
+  atRest.value = false
+  if (restTimer) clearTimeout(restTimer)
+  restTimer = setTimeout(() => { atRest.value = true }, afterMs)
+}
+
 // ── Natural image dimensions (set on load) ────────────────────────────────────
 const naturalW = ref(0)
 const naturalH = ref(0)
@@ -126,8 +142,12 @@ onMounted(() => {
     isVisible.value = !rootRef.value!.classList.contains('slidev-vclick-hidden')
   })
   observer.observe(rootRef.value, { attributes: true, attributeFilter: ['class'] })
-  if (isVisible.value) containerApply({ ...effectiveEnter.value, transition: { duration: 0 } })
-  else containerApply({ ...effectiveInitial.value, transition: { duration: 0 } })
+  if (isVisible.value) {
+    containerApply({ ...effectiveEnter.value, transition: { duration: 0 } })
+    atRest.value = true            // no animation ran, so it is already settled
+  } else {
+    containerApply({ ...effectiveInitial.value, transition: { duration: 0 } })
+  }
 
   resizeObs = new ResizeObserver(([e]) => {
     containerW.value = e.contentRect.width
@@ -138,12 +158,15 @@ onMounted(() => {
 onUnmounted(() => {
   observer?.disconnect()
   resizeObs?.disconnect()
+  if (restTimer) clearTimeout(restTimer)
 })
 
 watch(isVisible, (v) => {
   if (v) {
     containerApply(effectiveEnter.value)
+    settle((effectiveEnter.value.transition?.duration ?? 500) + 50)
   } else {
+    atRest.value = false           // let the transform take effect again to exit
     containerApply(effectiveLeave.value)
     setTimeout(() => {
       if (!isVisible.value) containerApply({ ...effectiveInitial.value, transition: { duration: 0 } })
@@ -161,7 +184,9 @@ watch(clicks, (n) => {
     let state: MotionState | null = null
     for (const [threshold, s] of sorted)
       if (n >= threshold) state = s
-    containerApply(state ?? effectiveEnter.value)
+    const next = state ?? effectiveEnter.value
+    containerApply(next)
+    settle((next.transition?.duration ?? 500) + 50)
   }
 })
 
@@ -266,8 +291,16 @@ const imgStyle = computed(() => {
 
 <template>
   <div ref="rootRef" class="absolute inset-0 pointer-events-none">
-    <div ref="containerRef" class="overflow-hidden relative" :style="containerStyle">
+    <div ref="containerRef" class="overflow-hidden relative" :class="{ 'at-rest': atRest }" :style="containerStyle">
       <img ref="imgRef" :src="resolvedSrc" :style="imgStyle" @load="onImgLoad" />
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Collapse the compositing layer once settled, so the figure rasterises at
+   device scale rather than at the 980px canvas scale. See note above. */
+.at-rest {
+  transform: none !important;
+}
+</style>
