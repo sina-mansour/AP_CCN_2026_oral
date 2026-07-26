@@ -657,11 +657,11 @@ transition: slow-fade
 
 <ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
   <BulletItem v-click="1" :hide-arrow-at="2">
-    A single scan plus covariates yields vertex-resolution <b>z-score</b> and <b>centile</b> maps for that individual.
+    SNM enables mapping individualized vertex-resolution normative assessments.
   </BulletItem>
 </ul>
 
-<SlideImage v-click="2" src="./assets/personalized.webp" :cx="50" :cy="62" :w="92" :h="32.9" />
+<SlideImage v-click="2" src="./assets/personalized.webp" :cx="50" :cy="58" :w="92" :h="32.9" />
 
 <myFooter />
 
@@ -684,14 +684,14 @@ transition: slow-fade
     Apply the <b>pre-trained</b> SNM to a new clinical dataset it has never seen.
   </BulletItem>
   <BulletItem v-click="2" :hide-arrow-at="3">
-    Transfer learning: <b>freeze</b> the age and sex parameters, <b>fine-tune</b> only the site effects for harmonisation.
+    Transfer learning: <b>freeze</b> age & sex effects, <b>fine-tune</b> only the site effects for harmonisation.
   </BulletItem>
   <BulletItem v-click="3">
     MACC Harmonisation Dataset: healthy controls (HC), mild cognitive impairment (MCI), and Alzheimer's disease (AD).
   </BulletItem>
 </ul>
 
-<SlideImage v-click="[2,3]" src="./assets/transfer.webp" :cx="50" :cy="68" :w="78" :h="29.6" />
+<SlideImage v-click="[2,3]" src="./assets/transfer.webp" :cx="50" :cy="58" :w="78" :h="29.6" />
 
 <myFooter />
 
@@ -715,7 +715,7 @@ transition: slow-fade
   </BulletItem>
 </ul>
 
-<SlideImage v-click="2" src="./assets/group-level.webp" :cx="50" :cy="63" :w="92" :h="37.7" />
+<SlideImage v-click="2" src="./assets/group-level.webp" :cx="50" :cy="58" :w="92" :h="37.7" />
 
 <myFooter />
 
@@ -735,11 +735,11 @@ transition: slow-fade
 
 <ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
   <BulletItem v-click="1" :hide-arrow-at="2">
-    Two patients matched on age, sex, diagnosis and MMSE can carry <b>entirely different</b> atrophy patterns.
+    Patients matched on age, sex, diagnosis and MMSE can carry <b>entirely different</b> atrophy patterns.
   </BulletItem>
 </ul>
 
-<SlideImage v-click="2" src="./assets/individual.webp" :cx="50" :cy="63" :w="90" :h="41.0" />
+<SlideImage v-click="2" src="./assets/individual.webp" :cx="50" :cy="60" :w="90" :h="41.0" />
 
 <myFooter />
 
@@ -769,20 +769,30 @@ transition: slow-fade
   <BulletItem v-click="[3,5]">The individual <b>heterogeneity landscape</b> in AD</BulletItem>
 </ul>
 
-<SlideImage v-click="[1,2]" src="./assets/variability.webp" :cx="50" :cy="61" :w="47.9" :h="50" />
+<!-- Each figure takes the stage at cx 58, then shrinks to the left rail (cx 13,
+     cy 55) and dims to 40% as the next one arrives, so it stays as context.
+     containerStates does the move and resize, clickStates does the fade. -->
 
-<SlideImage v-click="[2,3]" src="./assets/empirical.webp" :cx="50" :cy="61" :w="25.0" :h="50" />
+<SlideImage v-click="[1,3]" src="./assets/variability.webp"
+  :cx="58" :cy="60" :w="45.9" :h="48"
+  :containerStates="{ 2: { cx: 13, cy: 55, w: 20, h: 20.9 } }"
+  :clickStates="{ 2: { opacity: 0.4, transition: { type: 'tween', duration: 500 } } }" />
 
-<SlideImage v-click="[3,5]" src="./assets/heterogeneity.webp" :cx="50" :cy="61" :w="36.9" :h="52" />
+<SlideImage v-click="[2,5]" src="./assets/empirical.webp"
+  :cx="58" :cy="60" :w="26.0" :h="52"
+  :containerStates="{ 3: { cx: 13, cy: 55, w: 12, h: 24.0 } }"
+  :clickStates="{ 3: { opacity: 0.4, transition: { type: 'tween', duration: 500 } } }" />
 
-<SlideImage v-click="5" src="./assets/landscape.webp" :cx="50" :cy="61" :w="58" :h="50.5" />
+<SlideImage v-click="[3,5]" src="./assets/heterogeneity.webp" :cx="58" :cy="60" :w="38.3" :h="54" />
 
-<SlideText :appear-at="4" :disappear-at="5" :cx="50" :cy="90" :w="70">
-  <p class="text-4 text-center text-primary">Diagnosis shifts the <b>whole distribution</b>, it does not pick out one pattern.</p>
+<SlideImage v-click="5" src="./assets/landscape.webp" :cx="58" :cy="60" :w="56" :h="48.8" />
+
+<SlideText :appear-at="4" :disappear-at="5" :cx="13" :cy="70" :w="24">
+  <p class="text-4 text-primary">Diagnosis shifts the <b>whole distribution</b>, it does not pick out one pattern.</p>
 </SlideText>
 
-<SlideText :appear-at="5" :cx="50" :cy="88" :w="70">
-  <p class="text-4 text-center text-orange-500 font-bold">Any point in the landscape can be decoded into an average deviation map.</p>
+<SlideText :appear-at="5" :cx="13" :cy="48" :w="24">
+  <p class="text-4 text-orange-500 font-bold">Any point in the landscape decodes into an average deviation map.</p>
 </SlideText>
 
 <myFooter />
