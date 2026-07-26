@@ -256,6 +256,14 @@ transition: slow-fade
 
 <SlideImage v-click="5" src="./assets/snm.webp" :cx="50" :cy="60" :w="62" :h="60" />
 
+<!-- Walks the framework figure: eigenmode inputs, then the modes, then the fit.
+     Coordinates are [x0, y0, x1, y1] as fractions of the SLIDE, not the figure. -->
+<SlideHighlight :appear-at="6" :disappear-at="9" :rects="[
+  [0.21, 0.37, 0.34, 0.54],
+  [0.59, 0.37, 0.80, 0.54],
+  [0.20, 0.58, 0.58, 0.88],
+]" />
+
 <myFooter />
 
 <!--
