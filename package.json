@@ -1,0 +1,25 @@
+{
+  "name": "ap_ccn_2026_oral",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "slidev build --base /AP_CCN_2026_oral/",
+    "dev": "slidev --open",
+    "export": "slidev export",
+    "deploy": "slidev build --base /AP_CCN_2026_oral/ && touch dist/.nojekyll && gh-pages -d dist --dotfiles"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.15.1",
+    "@slidev/theme-default": "latest",
+    "@slidev/theme-seriph": "latest",
+    "@vueuse/motion": "^2.2.6",
+    "codemirror-theme-vars": "latest",
+    "prism-theme-vars": "latest",
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "playwright-chromium": "^1.61.0",
+    "qrcode": "^1.5.4"
+  }
+}
