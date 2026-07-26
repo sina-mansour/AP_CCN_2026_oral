@@ -225,55 +225,41 @@ transition: slow-fade
 
 ⚙️ The method in brief
 
-<!-- The two piers fly in from off-slide, then the bridge stretches out between them. -->
-
-<SlideText :appear-at="1" :cx="15" :cy="50" :w="22" :initial="{ x: -300 }">
-  <div class="text-center text-7 text-primary font-700 leading-tight">Normative<br>Modelling</div>
-</SlideText>
-
-<SlideText :appear-at="1" :cx="85" :cy="50" :w="22" :initial="{ x: 300 }">
-  <div class="text-center text-7 text-primary font-700 leading-tight">Brain<br>Eigenmodes</div>
-</SlideText>
-
-<!-- Explicit `enter` only for the spring; `leave` rewinds to `initial` on its own. -->
-<SlideImage v-click="1" src="./assets/bridge.webp" :cx="50" :cy="52" :w="48" :h="32.3" :y0="0.15" :y1="0.88"
-  :initial="{ scaleX: 0 }"
-  :enter="{ scaleX: 1, transition: { type: 'spring', stiffness: 120, damping: 7 } }" />
-
-<myFooter />
-
-<!--
-Our answer is Spectral Normative Modelling. The idea is to bridge two literatures that have so far stayed separate: normative modelling on one side, and brain eigenmodes, the graph-spectral description of cortical geometry and connectivity, on the other. Instead of fixing a phenotype and fitting one model for it, we fit the normative model in a spectral basis. The basis is shared across the whole cortex, it is compact, and it can be recombined afterwards to reconstruct the normative range for any spatial query we like. So the model becomes flexible in both space and resolution, and the phenotype no longer has to be chosen before fitting.
--->
-
-
----
-layout: default
-transition: slow-fade
----
-
-# Spectral Normative Modelling (SNM)
-
-⚙️ The method in brief
-
 <ul class="text-5" v-motion:initial="{ x: -20 }":enter="{ x: -20 }">
-  <BulletItem v-click="1" :hide-arrow-at="4">
+  <BulletItem v-click="2" :hide-arrow-at="5">
     Use <b>graph spectral decomposition</b> to compress and reconstruct normative ranges.
   </BulletItem>
 </ul>
 
-<SlideImage v-click="[2,4]" src="./assets/idea.webp" :cx="50" :cy="50" :w="83" :h="28.4" />
+<!-- Click 1: the two piers fly in from off-slide and the bridge stretches out between them. -->
 
-<SlideImage v-click="[3,4]" src="./assets/reconstruction.webp"
+<SlideText :appear-at="1" :disappear-at="2" :cx="15" :cy="50" :w="22" :initial="{ x: -300 }">
+  <div class="text-center text-7 text-primary font-700 leading-tight">Normative<br>Modelling</div>
+</SlideText>
+
+<SlideText :appear-at="1" :disappear-at="2" :cx="85" :cy="50" :w="22" :initial="{ x: 300 }">
+  <div class="text-center text-7 text-primary font-700 leading-tight">Brain<br>Eigenmodes</div>
+</SlideText>
+
+<!-- Explicit `enter` only for the spring; `leave` rewinds to `initial` on its own. -->
+<SlideImage v-click="[1,2]" src="./assets/bridge.webp" :cx="50" :cy="52" :w="48" :h="32.3" :y0="0.15" :y1="0.88"
+  :initial="{ scaleX: 0 }"
+  :enter="{ scaleX: 1, transition: { type: 'spring', stiffness: 120, damping: 7 } }" />
+
+<!-- Clicks 3 to 5: the machinery behind the metaphor. -->
+
+<SlideImage v-click="[3,5]" src="./assets/idea.webp" :cx="50" :cy="50" :w="83" :h="28.4" />
+
+<SlideImage v-click="[4,5]" src="./assets/reconstruction.webp"
   :cx="50" :cy="79" :w="32" :h="15.9"
   :initial="{ scale: 0.1, opacity: 0 }" />
 
-<SlideImage v-click="4" src="./assets/snm.webp" :cx="50" :cy="63" :w="54" :h="53.1" />
+<SlideImage v-click="5" src="./assets/snm.webp" :cx="50" :cy="60" :w="62" :h="60" />
 
 <myFooter />
 
 <!--
-Here is the method in brief. The basis we bridge to is the set of connectome eigenmodes: the eigenvectors of the structural connectome's graph Laplacian, ordered from low to high graph frequency. The low modes are smooth and global, the high modes are fine and local, so together they form a natural multiscale description of the cortex. Any cortical map can be written as a weighted sum of these modes plus a residual, so a truncated set of k modes gives a compact reconstruction of the map. That is the compression step. The full framework then has two blocks. First, eigenmode construction: diffusion MRI, tractography, the connectome, and its eigenmodes. Second, spectral model fitting: we project each subject's thickness map into the mode basis to get spectral coefficients, and fit the normative model on those coefficients rather than on any predefined region. Because the basis is shared and linear, we can recombine the fitted modes afterwards to reconstruct the normative range for any query we like, a vertex, a parcel, or a whole network, all from one fitted model. That is the flexibility conventional direct models do not have.
+Our answer is Spectral Normative Modelling, and the idea is to bridge two literatures that have so far stayed separate: normative modelling on one side, and brain eigenmodes, the graph-spectral description of cortical geometry and connectivity, on the other. Here is what that means concretely. The basis we bridge to is the set of connectome eigenmodes: the eigenvectors of the structural connectome's graph Laplacian, ordered from low to high graph frequency. The low modes are smooth and global, the high modes are fine and local, so together they form a natural multiscale description of the cortex. Any cortical map can be written as a weighted sum of these modes plus a residual, so a truncated set of k modes gives a compact reconstruction of the map. That is the compression step. The full framework then has two blocks. First, eigenmode construction: diffusion MRI, tractography, the connectome, and its eigenmodes. Second, spectral model fitting: we project each subject's thickness map into the mode basis to get spectral coefficients, and fit the normative model on those coefficients rather than on any predefined region. Because the basis is shared and linear, we can recombine the fitted modes afterwards to reconstruct the normative range for any query we like, a vertex, a parcel, or a whole network, all from one fitted model. So the model becomes flexible in both space and resolution, and the phenotype no longer has to be chosen before fitting. That is the flexibility conventional direct models do not have.
 -->
 
 
