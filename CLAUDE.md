@@ -41,7 +41,8 @@ This is a **Slidev** presentation project for an **AP-CCN 2026** oral talk by Si
 
 ## Working Relationship (read this first)
 
-- **The user runs all Slidev and Git commands themselves** (dev server, build, export, and every git/GitHub action). Claude prepares and edits content and applies requested changes; Claude does **not** run the dev server long-running, and **never** commits, pushes, or deploys to GitHub.
+- **The user runs all Slidev commands themselves** (dev server, build, export). Claude prepares and edits content and applies requested changes; Claude does **not** run the dev server long-running.
+- **Claude may commit locally** (the user asked for this on 26 July 2026, so work is tracked as it goes). Commit to `main`, in focused chunks, staging modified files **by path**. Do **not** use `git add -A`: the sandbox masks a set of dotfiles (`.gitconfig`, `.mcp.json`, `.bashrc`, `.zshrc`, `.idea`, `.vscode`, ...) as `/dev/null` character devices, so they appear untracked to Claude but do not exist for the user. **Never push, and never deploy** — those stay with the user.
 - The user does manual local checks (opens the dev server / build output and eyeballs slides). Do not assume a change is verified until the user confirms it looks right.
 - Work **incrementally, one step at a time**. Ask before making sweeping or structural changes. Change slides slowly and deliberately.
 
@@ -107,7 +108,7 @@ If Claude needs to sanity-check a build, use: `pnpm build 2>&1 | grep -iE "built
 - **Match container aspect to image aspect** when using `SlideImage` (it uses `object-fit: cover`, so a mismatched container crops the image). Compute `w`/`h` so `(w*980)/(h*552)` ≈ the image's width/height ratio, i.e. `h = w * 1.7754 / aspect`. The canvas is 980×552; UnoCSS `rem` = 16px.
 - **`SlideImage` renders the image only** — no caption slot, and its root is `pointer-events-none`, so citation links must live in a sibling `SlideText` (right-aligned `text-3 text-teal-600`) placed just below the figure. Keep content above roughly `y = 88%`, where `myFooter`'s wordmark and title chip sit.
 - **`v-click="0"` / `appear-at="0"`** shows immediately (no click needed).
-- **`SlideImage`/`SlideText` default `leave` does NOT mirror `initial`** (`SlideImage` enters from `{ x: -50 }` but exits to `{ x: 50 }`). This is deliberate and was left alone. Whenever you pass a custom `:initial`, pass a matching `:leave` too, or the exit will be nonsense (e.g. slide 7's bridge would slide off right instead of collapsing).
+- **State only `:initial`; `enter` and `leave` are derived.** In `SlideImage`/`SlideText`, an omitted `enter` returns every property `initial` animates to its rest value (`x/y → 0`, `scale/scaleX → 1`, `opacity → 1`, ...), and an omitted `leave` rewinds to `initial`. So `:initial="{ scaleX: 0 }"` alone grows in and collapses out. Pass `enter`/`leave` explicitly **only** for deliberate asymmetry (slide 7's bridge keeps an explicit `enter` for its spring, nothing else). With no `:initial` at all the historical defaults are untouched: enters from `{ x: -50 }`, exits to `{ x: 50 }` (`SlideImage`) or `{ x: -50 }` (`SlideText`).
 - **`SlideImage` inflate-on-remount (fixed).** The `<img>` is sized in pixels only after the image loads *and* the ResizeObserver reports, so it starts 0×0. With the `width/height` CSS transition live, that first real size animated 0 → full, i.e. the figure scaled up out of nothing. Invisible going forward (the element is still behind its `v-click`), but very visible when navigating **back** into a slide whose clicks are already spent, because Slidev unmounts and remounts off-range slides. Fixed with a `sized` flag that holds `transition: none` until the first real size has painted (double `requestAnimationFrame`). Do not remove the guard, and keep any new size-driven CSS transition behind it.
 
 ### Figure / asset workflow
@@ -131,4 +132,4 @@ Use these when in doubt about visual conventions rather than improvising.
 - British English in prose ("modelling", "organisation", "behaviour", "colour").
 - No em-dashes or en-dashes in prose content.
 - Push back on choices that won't render well or harm the narrative.
-- Never push to GitHub or run deploy; the user owns all Git and Slidev commands and does manual local checks.
+- Never push to GitHub or run deploy; local commits are fine (see Working Relationship). The user owns all Slidev commands and does manual local checks.

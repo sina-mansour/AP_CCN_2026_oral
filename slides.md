@@ -227,24 +227,18 @@ transition: slow-fade
 
 <!-- The two piers fly in from off-slide, then the bridge stretches out between them. -->
 
-<SlideText :appear-at="1" :cx="15" :cy="50" :w="22"
-  :initial="{ x: -300 }"
-  :enter="{ x: 0, transition: { type: 'tween', duration: 400 } }"
-  :leave="{ x: -300, transition: { type: 'tween', duration: 400 } }">
+<SlideText :appear-at="1" :cx="15" :cy="50" :w="22" :initial="{ x: -300 }">
   <div class="text-center text-7 text-primary font-700 leading-tight">Normative<br>Modelling</div>
 </SlideText>
 
-<SlideText :appear-at="1" :cx="85" :cy="50" :w="22"
-  :initial="{ x: 300 }"
-  :enter="{ x: 0, transition: { type: 'tween', duration: 400 } }"
-  :leave="{ x: 300, transition: { type: 'tween', duration: 400 } }">
+<SlideText :appear-at="1" :cx="85" :cy="50" :w="22" :initial="{ x: 300 }">
   <div class="text-center text-7 text-primary font-700 leading-tight">Brain<br>Eigenmodes</div>
 </SlideText>
 
+<!-- Explicit `enter` only for the spring; `leave` rewinds to `initial` on its own. -->
 <SlideImage v-click="1" src="./assets/bridge.webp" :cx="50" :cy="52" :w="48" :h="32.3" :y0="0.15" :y1="0.88"
   :initial="{ scaleX: 0 }"
-  :enter="{ scaleX: 1, transition: { type: 'spring', stiffness: 120, damping: 7 } }"
-  :leave="{ scaleX: 0, transition: { type: 'tween', duration: 400 } }" />
+  :enter="{ scaleX: 1, transition: { type: 'spring', stiffness: 120, damping: 7 } }" />
 
 <myFooter />
 
@@ -272,9 +266,7 @@ transition: slow-fade
 
 <SlideImage v-click="[3,4]" src="./assets/reconstruction.webp"
   :cx="50" :cy="79" :w="32" :h="15.9"
-  :initial="{ scale: 0.1, x: 0, opacity: 0 }"
-  :enter="{ scale: 1, x: 0, opacity: 1, transition: { type: 'tween', duration: 500 } }"
-  :leave="{ scale: 0.1, x: 0, opacity: 0, transition: { type: 'tween', duration: 400 } }" />
+  :initial="{ scale: 0.1, opacity: 0 }" />
 
 <SlideImage v-click="4" src="./assets/snm.webp" :cx="50" :cy="63" :w="54" :h="53.1" />
 

@@ -60,15 +60,34 @@ const containerStyle = computed(() => {
   return style
 })
 
-// Motion — text exits to the left (same as BulletItem reverse-exit behaviour)
+// Motion — text exits to the left (same as BulletItem reverse-exit behaviour).
+// Only `initial` normally needs stating: `enter` is derived from it by returning
+// every property it animates to rest, and `leave` mirrors it. Pass `enter` or
+// `leave` explicitly only for a genuinely asymmetric effect.
+const REST: MotionState = {
+  x: 0, y: 0, z: 0,
+  scale: 1, scaleX: 1, scaleY: 1,
+  opacity: 1,
+  rotate: 0, rotateX: 0, rotateY: 0, rotateZ: 0,
+}
+
 const DEFAULT_INITIAL: MotionState = { x: -50, opacity: 0 }
 const effectiveInitial = computed<MotionState>(() => props.initial ?? DEFAULT_INITIAL)
-const effectiveEnter = computed<MotionState>(() =>
-  props.enter ?? { x: 0, y: 0, scale: 1, opacity: 1, transition: { type: 'tween', duration: 500 } }
-)
-const effectiveLeave = computed<MotionState>(() =>
-  props.leave ?? { x: -50, opacity: 0, transition: { type: 'tween', duration: 400 } }
-)
+
+const effectiveEnter = computed<MotionState>(() => {
+  if (props.enter) return props.enter
+  const rest: MotionState = { x: 0, y: 0, scale: 1, opacity: 1 }
+  for (const k in effectiveInitial.value)
+    if (k in REST) rest[k] = REST[k]
+  return { ...rest, transition: { type: 'tween', duration: 500 } }
+})
+
+const effectiveLeave = computed<MotionState>(() => {
+  if (props.leave) return props.leave
+  // Custom `initial` rewinds to itself; otherwise keep the historical exit-left.
+  const target = props.initial ?? { x: -50, opacity: 0 }
+  return { ...target, transition: { type: 'tween', duration: 400 } }
+})
 
 const { apply } = useMotion(motionRef, { initial: effectiveInitial.value })
 
